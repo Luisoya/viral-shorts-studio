@@ -1,0 +1,7 @@
+device_id,device_name,device_type,has_screen,shape,release_year,icon_asset,notes
+DEV-001,GARMIN FORERUNNER 245,smartwatch_deportivo,si,watch_round,2019,sil_watch_round_a.svg,"Presentado el 30-04-2019 (nota de prensa de Garmin). Descatalogado. En Miller 2022 aparece como Forerunner 245 Music: confirmar en el PDF el nombre exacto que se muestra en pantalla."
+DEV-002,SOMFIT,dispositivo_sueno_clinico,no,forehead_patch,,sil_forehead_patch.svg,"Compumedics. Se lleva en la frente con un electrodo adhesivo (fuente: AASM y ficha FDA K231546). Año de lanzamiento sin verificar: aprobado por la TGA antes del estudio y por la FDA en 2023. has_screen=no: confirmar con la ficha técnica."
+DEV-003,OURA RING GEN 2,anillo,no,ring,2018,sil_ring.svg,"Presentado a finales de 2017; envíos desde abril de 2018. Sin pantalla."
+DEV-004,POLAR VANTAGE V,smartwatch_deportivo,si,watch_round,2018,sil_watch_round_b.svg,"Presentado el 13-09-2018. Sucesor: Vantage V2."
+DEV-005,APPLE WATCH S6,smartwatch,si,watch_square,2020,sil_watch_square.svg,"Presentado el 15-09-2020 (nota de prensa de Apple)."
+DEV-006,WHOOP 3.0,pulsera,no,band_noscreen,2019,sil_band_noscreen.svg,"Lanzado en mayo de 2019. Sin pantalla ni botones; solo luces de estado. Dato usado como giro final del vídeo 001."
