@@ -2,11 +2,9 @@
 
 ## D-001
 
-La línea editorial principal del proyecto será:
+Línea editorial única:
 
-Rendimiento Humano Basado en Datos.
-
-Las áreas de Gaming quedan archivadas y fuera de la estrategia principal.
+Rendimiento Humano + Tecnología Deportiva
 
 Fecha:
 2026-12-05
@@ -18,12 +16,26 @@ Aceptada
 
 ## D-002
 
-Series activas para validación inicial:
+Series activas:
 
-- Humano vs Límite
-- Tu reloj te miente
+- Humano vs. Límite
+- ¿Tu reloj te miente?
 
-La serie Datos de sala se mantiene en observación hasta disponer de datos propios suficientes.
+Datos de sala queda en observación hasta disponer de suficientes datos propios.
+
+Fecha:
+2026-12-05
+
+Estado:
+Aceptada
+
+---
+
+## D-003
+
+GitHub será la fuente de verdad del proyecto.
+
+Claude podrá proponer cambios, pero las decisiones se registran aquí antes de modificar la constitución.
 
 Fecha:
 2026-12-05
