@@ -1,0 +1,135 @@
+{
+  "meta": {
+    "video_id": "video_001",
+    "series": "reloj",
+    "format": "ranking",
+    "lang": "es",
+    "spec_version": "1.0",
+    "template_version": "reloj-ranking@0.1",
+    "generated_at": "2026-12-05",
+    "approved_by": null,
+    "approved_at": null
+  },
+  "source": {
+    "study_id": "STU-0003",
+    "doi": "10.3390/s22166317",
+    "authors_short": "Miller et al.",
+    "journal": "Sensors",
+    "year": 2022,
+    "n": 53,
+    "criterion": "ECG",
+    "variable": "fc",
+    "condition": "sueno",
+    "condition_label": "PULSO DURMIENDO",
+    "setting": "laboratorio",
+    "funding_conflict": true,
+    "coi_line": "3 autores: grupo con apoyo de WHOOP"
+  },
+  "metric": {
+    "kind": "loa",
+    "unit": "lpm",
+    "unit_long": "pulsaciones",
+    "decimal_sep": ","
+  },
+  "devices": [
+    { "rank": 6, "row_id": "STU-0003-02", "device_id": "DEV-001", "display_name": "GARMIN FORERUNNER 245", "short_name": "GARMIN", "value": 25.0, "value_label": "±25,0", "shape": "watch_round", "icon_asset": "sil_watch_round_a.svg", "model_status": "descatalogado" },
+    { "rank": 5, "row_id": "STU-0003-06", "device_id": "DEV-002", "display_name": "SOMFIT", "short_name": "SOMFIT", "value": 12.7, "value_label": "±12,7", "shape": "forehead_patch", "icon_asset": "sil_forehead_patch.svg", "model_status": "actual" },
+    { "rank": 4, "row_id": "STU-0003-04", "device_id": "DEV-003", "display_name": "OURA RING GEN 2", "short_name": "OURA", "value": 8.8, "value_label": "±8,8", "shape": "ring", "icon_asset": "sil_ring.svg", "model_status": "antiguo" },
+    { "rank": 3, "row_id": "STU-0003-03", "device_id": "DEV-004", "display_name": "POLAR VANTAGE V", "short_name": "POLAR", "value": 4.4, "value_label": "±4,4", "shape": "watch_round", "icon_asset": "sil_watch_round_b.svg", "model_status": "antiguo" },
+    { "rank": 2, "row_id": "STU-0003-01", "device_id": "DEV-005", "display_name": "APPLE WATCH S6", "short_name": "APPLE", "value": 4.0, "value_label": "±4,0", "shape": "watch_square", "icon_asset": "sil_watch_square.svg", "model_status": "antiguo" },
+    { "rank": 1, "row_id": "STU-0003-05", "device_id": "DEV-006", "display_name": "WHOOP 3.0", "short_name": "WHOOP", "value": 1.9, "value_label": "±1,9", "shape": "band_noscreen", "icon_asset": "sil_band_noscreen.svg", "model_status": "antiguo" }
+  ],
+  "insight": {
+    "rank": 6,
+    "row_id": "STU-0003-02",
+    "metric": "bias",
+    "value": 5.0,
+    "lines": ["Y DE MEDIA TE SUMA 5"],
+    "highlight": "5"
+  },
+  "twist": {
+    "lead": "EL MÁS PRECISO…",
+    "text": "…NO TIENE PANTALLA",
+    "source_url": "https://www.techradar.com/reviews/whoop-strap-30",
+    "source_type": "producto"
+  },
+  "hook": {
+    "pattern_id": "numero_que_te_regala",
+    "hero_number": 25,
+    "lines": ["TU RELOJ PUEDE FALLARTE", "25 PULSACIONES"],
+    "highlight": "25"
+  },
+  "closing": {
+    "compare_label": "±25 VS ±1,9",
+    "ratio_value": 13.2,
+    "ratio_label": "13",
+    "ratio_own_calc": true,
+    "ratio_lines": ["VECES MÁS MARGEN", "DE ERROR"],
+    "context_lines": ["PULSO DURMIENDO ·", "NO SON MODELOS ACTUALES"],
+    "context_pill": "ESTUDIO 2022",
+    "question": "¿CUÁNTO FALLA EL TUYO?"
+  },
+  "layout": {
+    "px_per_unit_reveal": 16,
+    "px_per_unit_stack": 12,
+    "palette_by_rank": { "6": "#FF3B3B", "5": "#FF7A1A", "4": "#FFC21A", "3": "#9BE15D", "2": "#4ADE80", "1": "#22E28A" }
+  },
+  "timeline": {
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "total_frames": 1140,
+    "scenes": [
+      { "n": 1,  "type": "HookScene",          "from": 0,    "duration": 60, "data": "hook" },
+      { "n": 2,  "type": "DeviceLineupScene",  "from": 60,   "duration": 60, "data": "devices", "lines": ["6 DISPOSITIVOS.", "LA MISMA NOCHE."] },
+      { "n": 3,  "type": "CriterionScene",     "from": 120,  "duration": 60, "data": "source.criterion", "lines": ["CONTRA UN", "ELECTROCARDIOGRAMA"] },
+      { "n": 4,  "type": "SampleScene",        "from": 180,  "duration": 60, "data": "source.n", "lines": ["53 PERSONAS ·", "LABORATORIO DEL SUEÑO"] },
+      { "n": 5,  "type": "RankingIntroScene",  "from": 240,  "duration": 60, "data": "devices", "lines": ["DEL QUE MÁS FALLA", "AL QUE MENOS"] },
+      { "n": 6,  "type": "RevealScene",        "from": 300,  "duration": 60, "data": "devices[rank=6]", "shake": true },
+      { "n": 7,  "type": "InsightScene",       "from": 360,  "duration": 60, "data": "insight" },
+      { "n": 8,  "type": "RevealScene",        "from": 420,  "duration": 60, "data": "devices[rank=5]" },
+      { "n": 9,  "type": "RevealScene",        "from": 480,  "duration": 60, "data": "devices[rank=4]" },
+      { "n": 10, "type": "RevealScene",        "from": 540,  "duration": 60, "data": "devices[rank=3]" },
+      { "n": 11, "type": "SuspenseScene",      "from": 600,  "duration": 60, "lines": ["QUEDAN DOS"] },
+      { "n": 12, "type": "RevealScene",        "from": 660,  "duration": 60, "data": "devices[rank=2]" },
+      { "n": 13, "type": "EmptySlotScene",     "from": 720,  "duration": 60, "data": "twist.lead" },
+      { "n": 14, "type": "WinnerRevealScene",  "from": 780,  "duration": 60, "data": "devices[rank=1]", "twist": "twist.text", "glow": true },
+      { "n": 15, "type": "StackCompareScene",  "from": 840,  "duration": 60, "data": "devices", "lines": ["±25 VS ±1,9"], "highlight_ranks": [6, 1] },
+      { "n": 16, "type": "RatioScene",         "from": 900,  "duration": 60, "data": "closing.ratio" },
+      { "n": 17, "type": "ContextScene",       "from": 960,  "duration": 60, "data": "closing.context" },
+      { "n": 18, "type": "QuestionScene",      "from": 1020, "duration": 60, "data": "closing.question" },
+      { "n": 19, "type": "SourceScene",        "from": 1080, "duration": 60, "data": "source", "loop_to_hook": true }
+    ]
+  },
+  "audio": {
+    "music_id": "music_v001",
+    "bpm": 120,
+    "music_volume_db": -12,
+    "music_duck": { "from": 960, "db": -3 },
+    "sfx": [
+      { "id": "heartbeat",   "frames": [2, 32, 1128] },
+      { "id": "count_tick",  "ranges": [[0, 18], [184, 214], [900, 930]] },
+      { "id": "pop",         "frames": [64, 69, 74, 79, 84, 89, 1026] },
+      { "id": "ecg_beep",    "frames": [130, 145, 160] },
+      { "id": "slot_click",  "frames": [244, 248, 252, 256, 260, 264] },
+      { "id": "reveal_tick", "frames": [306, 426, 486, 546, 666] },
+      { "id": "impact_low",  "frames": [314, 786] },
+      { "id": "whoosh",      "frames": [366, 840] },
+      { "id": "riser",       "ranges": [[600, 780]] },
+      { "id": "drumroll",    "ranges": [[720, 779]] },
+      { "id": "shimmer",     "frames": [786] },
+      { "id": "ding",        "frames": [930] },
+      { "id": "low_tone",    "frames": [960] }
+    ]
+  },
+  "checks": {
+    "status": "bloqueado",
+    "rows_verified": false,
+    "garmin_hr_measured_during_sleep": null,
+    "loa_is_95_percent": null,
+    "garmin_display_name_confirmed": false,
+    "somfit_screen_confirmed": false,
+    "title_approved": false,
+    "editorial_approval": false
+  }
+}
