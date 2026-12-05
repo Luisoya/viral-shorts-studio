@@ -2,29 +2,31 @@
 
 ## D-001
 
-Línea editorial principal:
+La línea editorial principal del proyecto será:
 
 Rendimiento Humano Basado en Datos.
 
-Estado:
-Aceptada.
+Las áreas de Gaming quedan archivadas y fuera de la estrategia principal.
 
 Fecha:
 2026-12-05
+
+Estado:
+Aceptada
 
 ---
 
 ## D-002
 
-Series iniciales:
+Series activas para validación inicial:
 
 - Humano vs Límite
 - Tu reloj te miente
 
-Datos de sala queda en observación hasta disponer de datos propios.
-
-Estado:
-Aceptada.
+La serie Datos de sala se mantiene en observación hasta disponer de datos propios suficientes.
 
 Fecha:
 2026-12-05
+
+Estado:
+Aceptada
