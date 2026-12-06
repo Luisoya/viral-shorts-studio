@@ -4,7 +4,9 @@
   "private": true,
   "scripts": {
     "studio": "remotion studio",
-    "render:003": "remotion render Video003 out/video_003.mp4 --codec=h264 --crf=18",
+    "render:003": "scripts/render.sh Video003 out/video_003.mp4",
+    "render:003b": "scripts/render.sh Video003B out/video_003_B.mp4",
+    "render:003c": "scripts/render.sh Video003C out/video_003_C.mp4",
     "test": "node --experimental-strip-types src/video003/derive.test.ts"
   },
   "dependencies": {

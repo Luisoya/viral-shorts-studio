@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig, spring} from 'remotion';
 import {theme} from '../system/theme';
 import {loadFonts} from '../system/fonts';
-import {BigNumber, DistanceBar, Headline, Ladder, Mosaic, Note, Shake, TrackLap, TreadmillConsole, WallBreak, ease} from '../components/kit';
+import {BigNumber, DistanceBar, Headline, Ladder, Mosaic, Note, Shake, Stopwatch, TrackLap, TreadmillConsole, WallBreak, ease} from '../components/kit';
 import spec from '../../specs/video_003.json';
 import {clock, dec1, derive} from './derive';
 import {MUSIC, sfx} from './sfx';
@@ -18,30 +18,53 @@ const END = `${(D / 1000).toFixed(3).replace('.', ',')} KM`; // "42,195 KM"
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
 // ---------- Escena 1 · Hook (también se reutiliza para cerrar el bucle) ----------
+export type Variant = 'A' | 'B' | 'C';
+const fill = (txt: string) => txt.replace('{t100}', d.t100Label);
 const BEEPS = [0, 4, 8];
-const Hook: React.FC<{t: number}> = ({t}) => {
+const Hook: React.FC<{t: number; variant: Variant}> = ({t, variant}) => {
+  const h = spec.hooks[variant];
   const flash = BEEPS.some((b) => t >= b && t < b + 3) ? 1 : 0;
+  const lines = h.lines.map(fill);
+  if (h.visual === 'stopwatch') {
+    const p = interpolate(t, [0, 59], [0, 1], clamp);
+    return (
+      <AbsoluteFill>
+        <Headline lines={lines} y={420} size={80} animate={false} accentLine={1} />
+        <Stopwatch value={dec1(d.t100)} unit="s" y={940} progress={p} flash={flash} laneLabels={['0 M', '100 M']} />
+        <Note text={T.avg_note} y={1400} animate={false} />
+      </AbsoluteFill>
+    );
+  }
   return (
     <AbsoluteFill>
-      <Headline lines={T.s1} y={420} size={80} animate={false} />
+      <Headline lines={lines} y={420} size={80} animate={false} accentLine={variant === 'C' ? 0 : undefined} />
       <TreadmillConsole value={d.avgKmhLabel} y={980} plusFlash={flash} glow={1 + 0.35 * flash} beltFrame={t} />
       <Note text={T.s1_tag} y={1400} animate={false} />
     </AbsoluteFill>
   );
 };
-const Scene01 = () => <Hook t={useCurrentFrame()} />;
 
 // ---------- Escena 2 · 100 m ----------
-const Scene02 = () => {
+const Scene02: React.FC<{variant: Variant}> = ({variant}) => {
   const f = useCurrentFrame();
+  const pct = `${dec1((100 / D) * 100)} %`; // 0,2 %
   const {fps} = useVideoConfig();
   const pop = spring({frame: f - 10, fps, config: theme.spring.text});
   const R = 140, cx = 330, cy = 1000;
   return (
     <AbsoluteFill>
-      <BigNumber text={`100 M · ${d.t100Label}`} y={520} size={124} />
-      <Headline lines={[T.s2_q]} y={680} delay={4} />
-      <Note text={T.avg_note} y={790} delay={6} />
+      {variant === 'B' ? (
+        <>
+          <BigNumber text={pct} y={520} size={170} />
+          <Headline lines={[T.s2B]} y={690} delay={4} />
+        </>
+      ) : (
+        <>
+          <BigNumber text={`100 M · ${d.t100Label}`} y={520} size={124} />
+          <Headline lines={[T.s2_q]} y={680} delay={4} />
+          <Note text={T.avg_note} y={790} delay={6} />
+        </>
+      )}
       <DistanceBar fraction={100 / D} y={1240} labelEnd={END} />
       {/* lupa ×40 sobre los primeros metros */}
       <svg width={theme.w} height={theme.h} style={{position: 'absolute', inset: 0, opacity: pop}}>
@@ -150,7 +173,7 @@ const Scene10 = () => (
 const Scene11 = () => {
   const f = useCurrentFrame();
   const n = Math.round(interpolate(f, [15, 51], [1, d.reps100], {...clamp, easing: ease.inOut}));
-  if (f < 15) return <AbsoluteFill><Headline lines={T.s11_setup} y={800} size={104} /></AbsoluteFill>;
+  if (f < 15) return <AbsoluteFill><Headline lines={T.s11_setup.map(fill)} y={800} size={104} /></AbsoluteFill>;
   return (
     <AbsoluteFill>
       <BigNumber text={String(n)} y={430} size={210} animate={false} />
@@ -172,7 +195,7 @@ const Scene12 = () => {
 };
 
 // ---------- Escena 13 · fuente + bucle ----------
-const Scene13 = () => {
+const Scene13: React.FC<{variant: Variant}> = ({variant}) => {
   const f = useCurrentFrame();
   const srcOp = interpolate(f, [0, 6, 30, 40], [0, 1, 1, 0], clamp);
   const hookOp = interpolate(f, [40, 55], [0, 1], clamp);
@@ -186,34 +209,36 @@ const Scene13 = () => {
       </div>
       {f >= 40 ? (
         <AbsoluteFill style={{opacity: hookOp, transform: `scale(${hookScale})`}}>
-          <Hook t={f - 59} />
+          <Hook t={f - 59} variant={variant} />
         </AbsoluteFill>
       ) : null}
     </AbsoluteFill>
   );
 };
 
-const scenes: React.FC[] = [
-  Scene01, Scene02, Scene03,
-  () => <Split i={0} />, () => <Split i={1} />, () => <Split i={2} />,
-  Scene07, Scene08, Scene09, Scene10, Scene11, Scene12, Scene13,
-];
-export const VIDEO003_FRAMES = scenes.length * S; // 780
+export const VIDEO003_FRAMES = 13 * S; // 780
 
-export const Video003: React.FC = () => (
-  <AbsoluteFill style={{backgroundColor: theme.color.bg}}>
-    <Audio src={staticFile(`video_003/${MUSIC.file}`)} volume={MUSIC.volume} />
-    {sfx.flatMap((e) =>
-      e.frames.map((fr) => (
-        <Sequence key={`${e.file}-${fr}`} from={fr} durationInFrames={60} layout="none">
-          <Audio src={staticFile(`video_003/sfx/${e.file}`)} volume={e.volume ?? 1} />
+export const Video003: React.FC<{variant: Variant}> = ({variant}) => {
+  const scenes: React.FC[] = [
+    () => <Hook t={useCurrentFrame()} variant={variant} />, () => <Scene02 variant={variant} />, Scene03,
+    () => <Split i={0} />, () => <Split i={1} />, () => <Split i={2} />,
+    Scene07, Scene08, Scene09, Scene10, Scene11, Scene12, () => <Scene13 variant={variant} />,
+  ];
+  return (
+    <AbsoluteFill style={{backgroundColor: theme.color.bg}}>
+      <Audio src={staticFile(`video_003/${MUSIC.file}`)} volume={MUSIC.volume} />
+      {sfx.flatMap((e) =>
+        e.frames.map((fr) => (
+          <Sequence key={`${e.file}-${fr}`} from={fr} durationInFrames={60} layout="none">
+            <Audio src={staticFile(`video_003/sfx/${e.file}`)} volume={e.volume ?? 1} />
+          </Sequence>
+        )),
+      )}
+      {scenes.map((Scene, i) => (
+        <Sequence key={i} from={i * S} durationInFrames={S}>
+          <Scene />
         </Sequence>
-      )),
-    )}
-    {scenes.map((Scene, i) => (
-      <Sequence key={i} from={i * S} durationInFrames={S}>
-        <Scene />
-      </Sequence>
-    ))}
-  </AbsoluteFill>
-);
+      ))}
+    </AbsoluteFill>
+  );
+};

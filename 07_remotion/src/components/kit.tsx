@@ -233,3 +233,31 @@ export const ease = {
   out: Easing.out(Easing.cubic),
   inOut: Easing.inOut(Easing.cubic),
 };
+
+// ---------- cronómetro + calle de 100 m (hook B) ----------
+export const Stopwatch: React.FC<{value: string; unit: string; y: number; progress: number; flash?: number; laneLabels: [string, string]}> = ({
+  value, unit, y, progress, flash = 0, laneLabels,
+}) => {
+  const W = 640, Hp = 260;
+  const laneW = 840;
+  return (
+    <>
+      <div style={{position: 'absolute', left: (theme.w - W) / 2, top: y - Hp / 2 - 120, width: W, height: Hp, borderRadius: 36, background: 'linear-gradient(180deg,#1C2129 0%,#11151B 100%)', border: `3px solid ${flash > 0 ? C.accent : '#2A313B'}`, boxShadow: '0 24px 60px rgba(0,0,0,0.55)'}}>
+        <div style={{position: 'absolute', left: W / 2 - 40, top: -34, width: 80, height: 34, borderRadius: '12px 12px 0 0', background: flash > 0 ? C.accent : '#2A313B'}} />
+        <div style={{position: 'absolute', left: 40, right: 40, top: 30, bottom: 30, borderRadius: 18, background: '#070809', border: '3px solid #22272F', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+          <div style={{position: 'absolute', fontFamily: theme.font.led, fontSize: 140, color: '#1E0A0A', letterSpacing: 6}}>88.8</div>
+          <div style={{position: 'relative', fontFamily: theme.font.led, fontSize: 140, color: C.accent, letterSpacing: 6, textShadow: `0 0 ${18 + 10 * flash}px ${C.accent}, 0 0 42px rgba(255,59,59,0.45)`}}>{value.replace(',', '.')}</div>
+          <div style={{position: 'absolute', right: 20, bottom: 12, fontFamily: theme.font.mono, fontWeight: 700, fontSize: 34, color: C.accent}}>{unit}</div>
+        </div>
+      </div>
+      {/* calle de 100 m */}
+      <div style={{position: 'absolute', left: (theme.w - laneW) / 2, top: y + 150, width: laneW, height: 90, borderRadius: 10, background: '#1A1F26', borderTop: `3px solid ${C.slot}`, borderBottom: `3px solid ${C.slot}`}}>
+        <div style={{position: 'absolute', left: 0, top: 0, bottom: 0, width: 6, background: C.text}} />
+        <div style={{position: 'absolute', right: 0, top: 0, bottom: 0, width: 12, backgroundImage: `repeating-linear-gradient(0deg, ${C.text} 0 12px, #0B0D10 12px 24px)`}} />
+        <div style={{position: 'absolute', left: 6 + progress * (laneW - 50), top: 45 - 18, width: 36, height: 36, borderRadius: 18, background: C.accent, boxShadow: '0 0 14px #FF3B3B'}} />
+        <div style={{position: 'absolute', left: 0, top: 104, fontFamily: theme.font.mono, fontWeight: 700, fontSize: 30, color: C.muted}}>{laneLabels[0]}</div>
+        <div style={{position: 'absolute', right: 0, top: 104, fontFamily: theme.font.mono, fontWeight: 700, fontSize: 30, color: C.muted}}>{laneLabels[1]}</div>
+      </div>
+    </>
+  );
+};
