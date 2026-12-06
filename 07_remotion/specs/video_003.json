@@ -1,0 +1,39 @@
+{
+  "id": "video_003",
+  "series": "humano_vs_limite",
+  "format": "COMPARACION",
+  "hook_pattern": "cuanto_aguantarias",
+  "hook_variant": "H3-A",
+  "checks": {"status": "pendiente_verificacion", "note": "Registrar REC-0001-00..06 en studies_database y confirmar que el récord sigue vigente el día de publicación"},
+  "record": {
+    "athlete": "SAWE",
+    "place": "LONDRES 2026",
+    "total_s": 7170,
+    "distance_m": 42195,
+    "source_ids": ["REC-0001-00", "REC-0001-01", "REC-0001-02", "REC-0001-03", "REC-0001-04"]
+  },
+  "splits": [
+    {"label": "5 KM", "m": 5000, "s": 854},
+    {"label": "10 KM", "m": 10000, "s": 1714},
+    {"label": "MEDIA MARATÓN", "m": 21097.5, "s": 3629}
+  ],
+  "second_half_s": 3541,
+  "copy": {
+    "s1": ["¿CUÁNTO AGUANTARÍAS", "A ESTE RITMO?"],
+    "s1_tag": "ritmo medio",
+    "s2_q": "¿FÁCIL?",
+    "avg_note": "a su ritmo medio",
+    "s3": "1 VUELTA DE PISTA",
+    "keep_going": "¿SIGUES?",
+    "s6_q": "FALTA LA MITAD",
+    "s7": ["Y ENTONCES…", "ACELERÓ"],
+    "s8_labels": ["1.ª MITAD", "2.ª MITAD"],
+    "s10": ["PRIMER HUMANO", "BAJO 2 HORAS"],
+    "s11_setup": ["TUS 100 M", "EN 17 S…"],
+    "s11_payoff": "VECES SEGUIDAS",
+    "s12": ["¿HASTA DÓNDE", "LLEGAS TÚ?"],
+    "ladder": ["100 M", "400 M", "5 KM", "10 KM", "21 KM", "42 KM"],
+    "source": "WORLD ATHLETICS · RÉCORD RATIFICADO 2026",
+    "wall": "2:00:00"
+  }
+}
