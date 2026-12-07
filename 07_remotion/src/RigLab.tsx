@@ -36,3 +36,19 @@ export const RigLab: React.FC<{ sport: SportId | "you" }> = ({ sport }) => {
     </AbsoluteFill>
   );
 };
+
+import { jumpPose } from "./rig/longJump";
+export const JumpLab: React.FC = () => {
+  const frame = useCurrentFrame();
+  const t = frame - 10;
+  const p = jumpPose(t, 8.95);
+  return (
+    <AbsoluteFill style={{ backgroundColor: C.bg }}>
+      <svg width={1080} height={600}>
+        <line x1={0} x2={1080} y1={500} y2={500} stroke={C.line} strokeWidth={2} />
+        <AthleteRig pose={p} x={120} y={500} scale={0.42} />
+        <text x={20} y={40} fill={C.muted} fontSize={24} fontFamily="monospace">{`t${t}`}</text>
+      </svg>
+    </AbsoluteFill>
+  );
+};

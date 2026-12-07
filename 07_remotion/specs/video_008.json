@@ -1,0 +1,20 @@
+{
+  "id": "video_008",
+  "title": "8,95 metros: nadie lo supera desde 1991",
+  "series": "HUMANO VS. LÍMITE",
+  "format": { "width": 1080, "height": 1920, "fps": 30, "durationInFrames": 960 },
+  "currentYear": 2026,
+  "ruler": { "maxMeters": 10, "pxPerMeter": 84, "x0": 120 },
+  "jumps": [
+    { "id": "owens", "athlete": "JESSE OWENS", "meters": 8.13, "year": 1935, "brokenIn": 1960, "place": "ANN ARBOR", "tag": null,
+      "source": "World Athletics · 8,13 m · 25-05-1935 · no superado hasta 1960" },
+    { "id": "beamon", "athlete": "BOB BEAMON", "meters": 8.90, "year": 1968, "brokenIn": 1991, "place": "MÉXICO", "tag": "EN ALTITUD", "previous": 8.35,
+      "source": "World Athletics · 8,90 m · 18-10-1968 · Ciudad de México (altitud) · récord anterior 8,35 m" },
+    { "id": "powell", "athlete": "MIKE POWELL", "meters": 8.95, "year": 1991, "brokenIn": null, "place": "TOKIO", "tag": "VIENTO +0,3 M/S",
+      "source": "World Athletics · 8,95 m · 30-08-1991 · Tokio · viento +0,3 m/s · récord vigente" }
+  ],
+  "maxStepBeforeBeamonCm": 15,
+  "maxStepSource": "Guinness World Records, 1968: Longest long-jump (antes de Beamon, ninguna mejora superó 15 cm)",
+  "anchor": { "label": "TRIPLE FIBA", "meters": 6.75, "source": "FIBA Official Basketball Rules, art. 2: arco de 6,75 m" },
+  "sourcesLine": ["World Athletics", "Guinness World Records", "FIBA · años: cálculo propio"]
+}

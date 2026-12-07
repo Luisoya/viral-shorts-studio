@@ -1,7 +1,8 @@
 import React from "react";
 import { Composition, Folder } from "remotion";
-import { RigLab } from "./RigLab";
+import { JumpLab, RigLab } from "./RigLab";
 import { Video007 } from "./Video007";
+import { Video008 } from "./Video008";
 import { SPEC } from "./data/video007";
 import "./system/theme";
 
@@ -18,10 +19,12 @@ export const Root: React.FC = () => (
       height={SPEC.format.height}
       defaultProps={{ probe: false, audio: true }}
     />
+    <Composition id="Video008" component={Video008} durationInFrames={960} fps={30} width={1080} height={1920} defaultProps={{ probe: false, audio: true }} />
     <Folder name="RigLab">
       {SPORTS.map((s) => (
         <Composition key={s} id={`Rig-${s}`} component={RigLab} durationInFrames={48} fps={30} width={600} height={600} defaultProps={{ sport: s }} />
       ))}
+      <Composition id="Rig-longjump" component={JumpLab} durationInFrames={60} fps={30} width={1080} height={600} />
     </Folder>
   </>
 );
