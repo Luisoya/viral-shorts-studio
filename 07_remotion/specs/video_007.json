@@ -1,0 +1,86 @@
+{
+  "id": "video_007",
+  "title": "36 metros antes de que reacciones",
+  "series": "HUMANO VS. LÍMITE",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationInFrames": 990
+  },
+  "reaction": {
+    "seconds": 0.23,
+    "label": "0,23 S",
+    "context": "REACCIÓN SIMPLE · ADULTO MEDIO",
+    "source": "Woods DL et al., Frontiers in Human Neuroscience, 2015 · DOI 10.3389/fnhum.2015.00131 · media 231 ms, n = 1.469, 18-65 años"
+  },
+  "slowMotionFactor": 4,
+  "ruler": {
+    "maxMeters": 40,
+    "pxPerMeter": 21,
+    "x0": 120,
+    "tickEvery": 5
+  },
+  "records": [
+    {
+      "sport": "cricket",
+      "label": "CRÍQUET",
+      "speedKmh": 161.3,
+      "speedShown": "161 KM/H",
+      "athlete": "SHOAIB AKHTAR",
+      "year": 2003,
+      "tag": null,
+      "source": "Guinness World Records · Fastest delivery of a cricket ball (male) · 22-02-2003"
+    },
+    {
+      "sport": "baseball",
+      "label": "BÉISBOL",
+      "speedKmh": 170.27,
+      "speedShown": "170 KM/H",
+      "athlete": "AROLDIS CHAPMAN",
+      "year": 2010,
+      "tag": null,
+      "source": "Guinness World Records · Fastest baseball pitch (male) · 105,8 mph · 24-09-2010"
+    },
+    {
+      "sport": "tennis",
+      "label": "TENIS",
+      "speedKmh": 263,
+      "speedShown": "263 KM/H",
+      "athlete": "SAM GROTH",
+      "year": 2012,
+      "tag": "CHALLENGER",
+      "source": "Guinness World Records · Fastest serve of a tennis ball (male) · 09-05-2012"
+    },
+    {
+      "sport": "pelota",
+      "label": "PELOTA VASCA",
+      "speedKmh": 305.77,
+      "speedShown": "306 KM/H",
+      "athlete": "IBON ALDAZABAL",
+      "year": 2017,
+      "tag": null,
+      "source": "Guinness World Records · Fastest Jai-Alai (Pelota) throw · 24-11-2017"
+    },
+    {
+      "sport": "badminton",
+      "label": "BÁDMINTON",
+      "speedKmh": 565,
+      "speedShown": "565 KM/H",
+      "athlete": "RANKIREDDY",
+      "year": 2023,
+      "tag": "PRUEBA CONTROLADA",
+      "source": "Guinness World Records · Fastest badminton hit (male) · 14-04-2023 · prueba controlada"
+    }
+  ],
+  "ratio": {
+    "numerator": "badminton",
+    "denominator": "cricket",
+    "label": "cálculo propio"
+  },
+  "sourcesLine": [
+    "Guinness World Records",
+    "Woods et al. 2015",
+    "distancias: cálculo propio"
+  ]
+}
