@@ -1,0 +1,14 @@
+{
+  "id": "video_009",
+  "title": "Saltó por encima de una portería",
+  "series": "HUMANO VS. LÍMITE",
+  "style": "stick-figure (prueba de estilo: fondo papel, monigote de línea)",
+  "format": { "width": 1080, "height": 1920, "fps": 30, "durationInFrames": 825 },
+  "currentYear": 2026,
+  "record": { "athlete": "JAVIER SOTOMAYOR", "country": "CUBA", "meters": 2.45, "year": 1993, "date": "27 JULIO 1993", "place": "SALAMANCA",
+    "source": "World Athletics · récord del mundo 2,45 m · Salamanca · 27-07-1993 · Guinness: nadie más ha superado 2,44 m" },
+  "closest": { "athlete": "MUTAZ BARSHIM", "country": "CATAR", "meters": 2.43, "year": 2014, "place": "BRUSELAS",
+    "source": "World Athletics · Diamond League Bruselas 05-09-2014 · 2,43 m, segunda mejor marca de la historia" },
+  "goal": { "meters": 2.44, "source": "IFAB, Reglas de Juego, Regla 1: borde inferior del larguero a 2,44 m del suelo" },
+  "sourcesLine": ["World Athletics", "Guinness World Records", "IFAB · diferencias: cálculo propio"]
+}
